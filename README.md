@@ -11,7 +11,7 @@ Gmail ──watch──▶ Pub/Sub "gmail-push" ──▶ gmail-filter (function
 Cloud Scheduler (daily) ──▶ gmail-filter-manage?action=renew ──▶ Gmail: renew watch
 ```
 
-Cost: ~$0/month (all within free tiers). Set a $1 budget alert anyway (step 6).
+Cost: ~$0/month (all within free tiers). Set a $1 budget alert anyway (step 7).
 
 ## 1. Project
 Use an existing GCP project with billing attached, or create one. Note its PROJECT_ID.
@@ -54,7 +54,10 @@ rm token.json client_secret.json
 ```
 If the token ever stops working (`invalid_grant` in the logs), see [REAUTH.md](REAUTH.md).
 
-## 6. Budget alert
+## 6. Turn off the Apps Script version
+Apps Script → Triggers → delete the `trashMangledSpam` trigger so both don't run.
+
+## 7. Budget alert
 Console → Billing → **Budgets & alerts** → Create budget → $1/month, alert at 50/90/100%.
 
 ## Using it
